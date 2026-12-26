@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Time Stone">
+  <defs><radialGradient id="g"><stop stop-color="#d1fae5"/><stop offset=".35" stop-color="#34d399"/><stop offset="1" stop-color="#0a6e50"/></radialGradient></defs>
+  <circle cx="40" cy="40" r="36" fill="#34d399" opacity=".16"/>
+  <path d="M40 7 58 16 68 34 63 56 40 73 17 56 12 34 22 16z" fill="url(#g)" stroke="#a7f3d0" stroke-width="2"/>
+  <circle cx="40" cy="40" r="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M40 30v10l7 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>

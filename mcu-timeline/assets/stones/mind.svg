@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Mind Stone">
+  <defs><radialGradient id="g"><stop stop-color="#fff7cc"/><stop offset=".35" stop-color="#f5c452"/><stop offset="1" stop-color="#a86d06"/></radialGradient></defs>
+  <circle cx="40" cy="40" r="36" fill="#f5c452" opacity=".16"/>
+  <path d="M40 6 60 18 68 42 52 68 28 68 12 42 20 18z" fill="url(#g)" stroke="#ffe39a" stroke-width="2"/>
+  <path d="M40 6v62M12 42h56M20 18l40 48M60 18 20 66" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+</svg>

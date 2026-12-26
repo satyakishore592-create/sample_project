@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Power Stone">
+  <defs><radialGradient id="g"><stop stop-color="#f3e8ff"/><stop offset=".35" stop-color="#a855f7"/><stop offset="1" stop-color="#5b1a9e"/></radialGradient></defs>
+  <circle cx="40" cy="40" r="36" fill="#a855f7" opacity=".16"/>
+  <path d="M40 7 61 19 71 40 61 61 40 73 19 61 9 40 19 19z" fill="url(#g)" stroke="#d8b4fe" stroke-width="2"/>
+  <path d="M40 7v66M9 40h62M19 19l42 42M61 19 19 61" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+</svg>

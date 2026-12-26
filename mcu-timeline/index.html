@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A cinematic Marvel Cinematic Universe chronological viewing timeline with watch tracking, characters, Infinity Stones, events, curated guides, binge planner, quizzes, theories, and comic recommendations.">
+  <meta name="theme-color" content="#07080b">
+  <title>THE MCU TIMELINE — Chronological Watch Order &amp; Tracker</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="MCU Timeline — back to top">
+        <img src="assets/logo.svg" alt="" width="32" height="32" aria-hidden="true">
+        <span class="brand-text">MCU<span class="brand-slash">//</span>TIMELINE</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#timeline">Timeline</a>
+        <a href="#characters">Characters</a>
+        <a href="#stones">Stones</a>
+        <a href="#events">Events</a>
+        <a href="#guides">Guides</a>
+        <a href="#theories">Theories</a>
+        <a href="#comics">Comics</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HOME / HERO -->
+    <section id="home" class="hero section" aria-labelledby="hero-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PHASES 1–6 &nbsp;•&nbsp; INFINITY SAGA &amp; MULTIVERSE SAGA</p>
+        <h1 id="hero-heading" class="hero-title">THE MCU <span>TIMELINE</span></h1>
+        <p class="hero-intro">
+          Every film, series, and special presentation in story-chronological order — from Wakanda's ancient wars to the collision of three universes.
+          Track what you've watched, check off episodes, plan a marathon, and test your knowledge of the Marvel Cinematic Universe.
+        </p>
+
+        <div class="hero-actions" role="group" aria-label="Quick actions">
+          <a class="btn btn-primary" href="#timeline" id="btn-start-watching">Start Watching <span aria-hidden="true">→</span></a>
+          <button class="btn btn-secondary" type="button" id="btn-continue-watching">Continue Watching</button>
+          <button class="btn btn-ghost" type="button" id="btn-open-binge">Binge Planner</button>
+          <button class="btn btn-ghost" type="button" id="btn-open-quiz">Character Quiz</button>
+          <button class="btn btn-danger-ghost" type="button" id="btn-reset-progress">Reset Progress</button>
+        </div>
+
+        <div class="stats-panel" aria-label="Timeline and watch progress overview">
+          <div class="stats-grid">
+            <div class="stat"><span class="stat-value" id="stat-films">—</span><span class="stat-label">Films</span></div>
+            <div class="stat"><span class="stat-value" id="stat-series">—</span><span class="stat-label">Series</span></div>
+            <div class="stat"><span class="stat-value" id="stat-specials">—</span><span class="stat-label">Specials</span></div>
+            <div class="stat"><span class="stat-value" id="stat-upcoming">—</span><span class="stat-label">Upcoming</span></div>
+            <div class="stat"><span class="stat-value gold" id="stat-percent">0%</span><span class="stat-label">Watched</span></div>
+            <div class="stat"><span class="stat-value" id="stat-runtime">0h</span><span class="stat-label">Watched Runtime</span></div>
+            <div class="stat"><span class="stat-value" id="stat-episodes">0</span><span class="stat-label">Episodes Watched</span></div>
+            <div class="stat"><span class="stat-value" id="stat-watched">0</span><span class="stat-label">Titles Completed</span></div>
+          </div>
+          <div class="overall-progress">
+            <div class="progress-head">
+              <span>Overall Completion</span>
+              <strong id="progress-text">0 of 0 released titles</strong>
+            </div>
+            <div class="progress-track" role="progressbar" id="overall-progressbar" aria-label="Overall watched percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="overall-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-lower">
+          <div class="panel continue-panel">
+            <div class="panel-head">
+              <h2>Continue Watching</h2>
+              <span class="panel-kicker" id="continue-kicker">Your next chapter</span>
+            </div>
+            <div id="continue-watching" class="continue-list" aria-live="polite"></div>
+          </div>
+          <div class="panel phase-panel">
+            <div class="panel-head">
+              <h2>Phase Progress</h2>
+              <span class="panel-kicker">Released titles</span>
+            </div>
+            <div id="phase-progress" class="phase-progress-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CHRONOLOGICAL WATCH ORDER</p>
+            <h2 id="timeline-heading" class="section-title">THE TIMELINE</h2>
+            <p class="section-subtitle">Ordered by in-universe story chronology following the Disney+ MCU timeline, with Rotten Tomatoes critic ratings where available. Upcoming projects are clearly marked.</p>
+          </div>
+          <div class="guide-banner" id="active-guide-banner" hidden>
+            <span>Curated guide: <strong id="active-guide-name"></strong></span>
+            <button class="btn-inline" type="button" id="btn-clear-guide">Remove guide</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" aria-label="Timeline search and filters">
+          <div class="search-wrap">
+            <label class="sr-only" for="timeline-search">Search titles by name</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="timeline-search" placeholder="Search by title, character, or year…" autocomplete="off">
+          </div>
+
+          <div class="filter-chips" role="group" aria-label="Filter by type or watched status">
+            <button class="chip is-active" type="button" data-type="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-type="film" aria-pressed="false">Films</button>
+            <button class="chip" type="button" data-type="series" aria-pressed="false">Series</button>
+            <button class="chip" type="button" data-type="special" aria-pressed="false">Specials</button>
+            <button class="chip" type="button" data-type="watched" aria-pressed="false">Watched</button>
+            <button class="chip" type="button" data-type="unwatched" aria-pressed="false">Unwatched</button>
+          </div>
+
+          <div class="filter-selects">
+            <label class="sr-only" for="phase-filter">Filter by phase</label>
+            <select id="phase-filter">
+              <option value="all">All Phases</option>
+              <option value="1">Phase 1</option>
+              <option value="2">Phase 2</option>
+              <option value="3">Phase 3</option>
+              <option value="4">Phase 4</option>
+              <option value="5">Phase 5</option>
+              <option value="6">Phase 6</option>
+            </select>
+            <label class="sr-only" for="sort-select">Sort order</label>
+            <select id="sort-select">
+              <option value="chronological">Sort: Chronological</option>
+              <option value="alphabetical">Sort: Alphabetical</option>
+              <option value="year">Sort: Story Year</option>
+              <option value="rating">Sort: Rating</option>
+            </select>
+            <button class="btn btn-small btn-ghost" type="button" id="btn-expand-all" aria-expanded="false">Expand All Details</button>
+            <button class="btn btn-small btn-danger-ghost" type="button" id="btn-clear-filters">Clear Filters</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="results-count" role="status" aria-live="polite">Loading timeline…</p>
+          <span class="results-hint">Tip: expand details for episode checklists &amp; streaming links</span>
+        </div>
+
+        <div id="timeline-grid" class="timeline-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">∅</div>
+          <h3>No titles found</h3>
+          <p>Try a different search term or clear your active filters.</p>
+          <button class="btn btn-primary" type="button" id="btn-empty-clear">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section id="characters" class="section section-alt" aria-labelledby="characters-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">WHO'S WHO IN THE SACRED TIMELINE</p>
+            <h2 id="characters-heading" class="section-title">CHARACTERS</h2>
+            <p class="section-subtitle">Explore the heroes whose journeys anchor the MCU. Select any title to jump straight to its place in the timeline.</p>
+          </div>
+        </div>
+        <div id="characters-grid" class="characters-grid"></div>
+      </div>
+    </section>
+
+    <!-- INFINITY STONES -->
+    <section id="stones" class="section" aria-labelledby="stones-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SIX SINGULARITIES. ONE GAUNTLET.</p>
+            <h2 id="stones-heading" class="section-title">INFINITY STONES</h2>
+            <p class="section-subtitle">The six cosmic artifacts at the heart of the Infinity Saga, their powers, and where they appear in chronological order.</p>
+          </div>
+        </div>
+        <div id="stones-grid" class="stones-grid"></div>
+      </div>
+    </section>
+
+    <!-- MAJOR EVENTS -->
+    <section id="events" class="section section-alt" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TURNING POINTS OF THE SACRED TIMELINE</p>
+            <h2 id="events-heading" class="section-title">MAJOR EVENTS</h2>
+            <p class="section-subtitle">The battles, decisions, and cosmic fractures that reshaped the MCU — from New York to the multiverse.</p>
+          </div>
+        </div>
+        <ol id="events-list" class="events-rail"></ol>
+      </div>
+    </section>
+
+    <!-- WATCH GUIDES -->
+    <section id="guides" class="section" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CURATED PATHS THROUGH THE MCU</p>
+            <h2 id="guides-heading" class="section-title">WATCH GUIDES</h2>
+            <p class="section-subtitle">Choose a path to instantly filter the timeline into a hand-picked viewing order. Combine with watch tracking to see your progress.</p>
+          </div>
+        </div>
+        <div id="guides-grid" class="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAN THEORIES -->
+    <section id="theories" class="section section-alt" aria-labelledby="theories-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DEBATE THE SACRED TIMELINE</p>
+            <h2 id="theories-heading" class="section-title">FAN THEORIES</h2>
+            <p class="section-subtitle">A mix of officially confirmed revelations and fan speculation. Open any card for evidence and the counterpoint. Spoilers ahead.</p>
+          </div>
+        </div>
+        <div id="theories-grid" class="theories-grid"></div>
+      </div>
+    </section>
+
+    <!-- COMICS -->
+    <section id="comics" class="section" aria-labelledby="comics-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FROM THE PAGE TO THE SCREEN</p>
+            <h2 id="comics-heading" class="section-title">COMICS TO READ</h2>
+            <p class="section-subtitle">Essential Marvel Comics that inspired major MCU storylines, with official reading links and related timeline entries.</p>
+          </div>
+        </div>
+        <div id="comics-grid" class="comics-grid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section section-alt" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PROVE YOUR KNOWLEDGE</p>
+            <h2 id="quiz-heading" class="section-title">CHARACTER QUIZ</h2>
+            <p class="section-subtitle">Twelve questions spanning characters, Infinity Stones, pivotal events, and connections across the timeline.</p>
+          </div>
+        </div>
+        <div id="quiz-app" class="quiz-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">THE ARCHIVE</p>
+          <h2 id="about-heading" class="section-title">ABOUT THIS PROJECT</h2>
+          <p class="about-copy">
+            <strong>MCU Timeline</strong> is an independent, fan-built chronological viewing companion covering Marvel Cinematic Universe films, series, special presentations, and announced Phase 6 projects. All progress is saved privately in your browser's <code>localStorage</code> — no account, no backend, and no data leaves your device.
+          </p>
+          <p class="about-copy">
+            Chronology and release status are cross-checked against the Disney+ MCU timeline order, Wikipedia's MCU timeline and Phase Six documentation, and Rotten Tomatoes' chronological guide (verified December 2026). Critic scores shown are Rotten Tomatoes Tomatometer percentages; upcoming titles have no rating yet. Where the multiverse makes placement fluid, titles are labeled accordingly.
+          </p>
+          <p class="about-copy muted">
+            Fan-made, non-commercial project. Marvel, the MCU, and all character and title names are trademarks of Marvel Characters, Inc. Poster artwork on this site is original, locally hosted vector art created specifically for this project — not official theatrical posters.
+          </p>
+        </div>
+        <div class="about-links">
+          <h3>Reference Sources</h3>
+          <ul>
+            <li><a href="https://www.marvel.com/articles/movies/mcu-timeline-order-disney-plus" target="_blank" rel="noopener noreferrer">Marvel.com — Official MCU Timeline on Disney+</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe_timeline" target="_blank" rel="noopener noreferrer">Wikipedia — MCU Timeline</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe:_Phase_Six" target="_blank" rel="noopener noreferrer">Wikipedia — MCU Phase Six</a></li>
+            <li><a href="https://editorial.rottentomatoes.com/guide/marvel-movies-in-order/" target="_blank" rel="noopener noreferrer">Rotten Tomatoes — MCU Chronological Order</a></li>
+            <li><a href="https://www.disneyplus.com/browse/page-60f4707d-19bb-4c0c-9390-ab269137be50" target="_blank" rel="noopener noreferrer">Disney+ — Marvel Movies &amp; Shows</a></li>
+          </ul>
+          <h3>Keyboard &amp; Accessibility</h3>
+          <p class="about-copy muted">Use Tab to move through controls, Enter/Space to activate buttons, and Escape to close dialogs. Motion is reduced automatically when your system requests it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-small" href="#top">
+        <img src="assets/logo.svg" alt="" width="24" height="24" aria-hidden="true">
+        <span class="brand-text">MCU<span class="brand-slash">//</span>TIMELINE</span>
+      </a>
+      <p>Unofficial fan guide • Data verified December 2026 • Progress stored locally</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- BINGE PLANNER DIALOG -->
+  <dialog id="binge-dialog" class="modal" aria-labelledby="binge-title">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">MARATHON SCHEDULER</p>
+        <h2 id="binge-title" class="modal-title">BINGE PLANNER</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-dialog="binge-dialog" aria-label="Close binge planner">✕</button>
+    </div>
+    <form id="binge-form" class="binge-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="binge-start">Start date</label>
+          <input type="date" id="binge-start" required>
+        </div>
+        <div class="field">
+          <label for="binge-hours">Hours available per day</label>
+          <input type="number" id="binge-hours" min="0.5" max="24" step="0.5" value="3" required>
+        </div>
+        <div class="field">
+          <label for="binge-type">Content</label>
+          <select id="binge-type">
+            <option value="all">Movies + Series + Specials</option>
+            <option value="movies">Movies only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="binge-saga">Saga</label>
+          <select id="binge-saga">
+            <option value="all">Both Sagas (Full Timeline)</option>
+            <option value="Infinity Saga">The Infinity Saga</option>
+            <option value="Multiverse Saga">The Multiverse Saga</option>
+          </select>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="binge-skip-watched">
+        <span>Skip titles I've already watched</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Build Schedule</button>
+        <button class="btn btn-ghost" type="button" data-close-dialog="binge-dialog">Cancel</button>
+      </div>
+    </form>
+    <div id="binge-results" class="binge-results" hidden aria-live="polite"></div>
+  </dialog>
+
+  <!-- RESET CONFIRMATION DIALOG -->
+  <dialog id="reset-dialog" class="modal modal-small" aria-labelledby="reset-title">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">DANGER ZONE</p>
+        <h2 id="reset-title" class="modal-title">RESET PROGRESS?</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-dialog="reset-dialog" aria-label="Close reset confirmation">✕</button>
+    </div>
+    <p class="modal-copy">This will erase all watched titles, episode checklists, and your best quiz score from this browser. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" type="button" id="btn-confirm-reset">Yes, Reset Everything</button>
+      <button class="btn btn-ghost" type="button" data-close-dialog="reset-dialog">Keep My Progress</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

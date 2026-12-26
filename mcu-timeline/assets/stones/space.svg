@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Space Stone">
+  <defs><radialGradient id="g"><stop stop-color="#dbeafe"/><stop offset=".35" stop-color="#5b8cff"/><stop offset="1" stop-color="#1d3fa8"/></radialGradient></defs>
+  <circle cx="40" cy="40" r="36" fill="#5b8cff" opacity=".16"/>
+  <path d="M40 6 66 28 56 66 24 66 14 28z" fill="url(#g)" stroke="#a9c6ff" stroke-width="2"/>
+  <path d="M40 6 40 66M14 28 66 28M24 66 40 40 56 66" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+</svg>
